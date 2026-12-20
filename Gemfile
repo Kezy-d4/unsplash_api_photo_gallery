@@ -66,3 +66,5 @@ group :test do
 end
 
 gem "httparty", "~> 0.25.1"
+
+gem "figaro", "~> 1.3"
