@@ -1,6 +1,7 @@
 class UnsplashClient
   BASE_URL = "https://api.unsplash.com/"
   ACCESS_PARAM = "client_id=#{Figaro.env.unsplash_access_key}"
+  UTM_PARAMS = "utm_source=photo_gallery&utm_medium=referral"
 
   def get_collection(collection_id)
     HTTParty.get(

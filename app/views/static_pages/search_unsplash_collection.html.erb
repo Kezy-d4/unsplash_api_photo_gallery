@@ -1,0 +1,7 @@
+<h1>Search for a public Unsplash collection</h1>
+
+<%= form_with url: "/static_pages/show_unsplash_collection", method: "get" do |form| %>
+  <%= form.label :collection_id, "Collection ID" %>
+  <%= form.search_field :collection_id %>
+  <%= form.submit "Search" %>
+<% end %>

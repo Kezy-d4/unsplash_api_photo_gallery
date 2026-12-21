@@ -1,0 +1,64 @@
+<h1>
+  <%= 
+    link_to(
+      @collection["title"], 
+      "#{@collection["links"]["html"]}?#{UnsplashClient::UTM_PARAMS}" 
+    )
+  %>
+
+  curated by
+
+  <%= 
+    link_to(
+      @collection["user"]["name"],
+      "#{@collection["user"]["links"]["html"]}?#{UnsplashClient::UTM_PARAMS}"
+    )
+  %>
+
+  on 
+
+  <%=
+    link_to(
+      "Unsplash",
+      "https://unsplash.com/?#{UnsplashClient::UTM_PARAMS}"
+    )
+  %>
+</h1>
+
+<ul>
+  <% @photos.each do |photo| %>
+    <li>
+      <img
+        src="<%= photo["urls"]["small"] %>"
+        alt="<%= photo["alt_description"] %>"
+      />  
+        
+      <p>
+        <%=
+          link_to(
+            "Photo",
+            "#{photo["links"]["html"]}?#{UnsplashClient::UTM_PARAMS}"
+          )
+        %>
+
+        by
+
+        <%=
+          link_to(
+            "#{photo["user"]["name"]}",
+            "#{photo["user"]["links"]["html"]}?#{UnsplashClient::UTM_PARAMS}"
+          )
+        %>
+
+        on
+
+        <%=
+          link_to(
+            "Unsplash",
+            "https://unsplash.com/?#{UnsplashClient::UTM_PARAMS}"
+          )
+        %>
+      </p>
+    </li>
+  <% end %>
+</ul>
